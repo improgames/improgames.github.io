@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Xotoro</title>
+<meta name="claude:search" content="Xotoro, o jogo de roda do Improclube, em versão de celular. Você entra na roda com cinco professores e responde cada ação com uma carta: Ya, Rondon, Shiva, Boing, Badaboing, DJ, Giro, Headphone e Ramones. Dá para escolher um personagem pronto ou criar o seu. Desenho em rabisco, fundo colorido com raios. Parecido com Zip Zap Boing.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg id="raios" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tre" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.6"/></filter></svg>
+<main id="palco">
+<section class="tela" id="capa"><h1>Xotoro</h1><div class="roda"></div><div class="cores"></div><div class="linha um"><button class="bt o" id="sozinho">Jogar sozinho</button><div class="breve"><span>Multiplayer</span><span>Em breve</span></div></div><div class="linha dois"><button class="bt o" id="aprender">Aprender jogando</button><button class="bt" id="direto">Já sei jogar</button></div></section>
+<section class="tela" id="quem"><h2>Quem é você?</h2><div class="gente"></div><button id="meu"></button><div class="linha"><button class="bt l" data-ir="capa">Voltar</button><button class="bt" id="entrar">Entrar na roda</button></div></section>
+<section class="tela" id="criar"><div class="boneco"><div></div></div><div class="abas"></div><div class="cores" id="tons"></div><div class="op"></div><div class="linha"><button class="bt l" id="sortear">Sortear</button><button class="bt" id="pronto">Pronto</button></div></section>
+<section class="tela" id="jogo">
+<svg id="chao" aria-hidden="true"></svg><div id="gente"></div><svg id="fx" aria-hidden="true"></svg>
+<div id="hud"><span id="vidas"></span><span id="pontos">0</span><button id="cor" aria-label="Trocar a cor do fundo"></button><button id="som" aria-label="Som"></button><button id="ajuda" aria-label="Pausar e ver as regras"></button></div>
+<div id="aviso" role="status"></div><div id="tempo"><i></i></div><div id="mao"></div>
+</section>
+<div id="fala"><div class="papel"></div></div>
+</main>
+<script src="../ponte.js"></script>
+<script src="../musica.js"></script>
+<script src="desenho.js"></script>
+<script src="simbolos.js"></script>
+<script src="efeitos.js"></script>
+<script src="jogo.js"></script>
+<script src="../multi/config.js"></script>
+<script src="../multi/sala.js"></script>
+<script src="../multi/entrada.js"></script>
+<script src="../multi/xotoro.js"></script>
+</body>
+</html>

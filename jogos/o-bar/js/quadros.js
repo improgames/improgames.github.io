@@ -1,0 +1,2 @@
+// gerado por fonte/montar.py
+const ATLAS = {"ids": ["zeca", "suzy", "julinho", "tiffany", "vitin", "jucicleide", "cris", "jorginho", "ritinha", "catia", "valerio", "marcell"], "q": {"parado": [0, 1], "corre": [2, 3, 4, 5], "frente": [6, 7, 8, 9], "costas": [10, 11, 12, 13], "fparado": [14, 15], "bebe": [16], "danca": [17, 18, 19, 20], "susto": [21, 22], "curva": [23], "aponta": [24], "mergulho": [25], "coca": [26], "caneca": [27, 28], "brinde": [29], "ri": [30, 31]}, "W": 104, "H": 112, "OX": 52, "OY": 107};

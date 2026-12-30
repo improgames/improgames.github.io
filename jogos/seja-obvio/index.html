@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta name="robots" content="noindex"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seja Óbvio</title>
+<meta name="claude:search" content="Jogo de festa em português para 3 a 10 pessoas na mesma sala com um celular só. Aparece um pedido, cada um escreve escondido a resposta mais óbvia em poucos segundos e passa o celular; pontua quem respondeu igual aos outros. Visual laranja e preto com cabeças em forma de porta. Também: party game, jogo de improviso, parecido com Herd Mentality.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Lilita+One&display=swap">
+<style>
+:root{--or:#f26f26;--pt:#262020}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--or);color:var(--pt);color-scheme:light;font:500 17px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;transition:background .25s}
+h1,h2,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}svg{display:block}
+h1,h2,.lil{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;line-height:1.02;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.b{min-height:60px;padding:12px 26px;border-radius:14px;background:var(--pt);color:#fff;font:400 24px/1.1 "Lilita One",Figtree,sans-serif;width:100%}
+.b:active{transform:translateY(2px)}
+.b[disabled]{opacity:.4;cursor:default;transform:none}
+.b.cl{background:#fff;color:var(--pt)}
+.lk{background:none;min-height:44px;padding:8px 4px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#top{position:fixed;z-index:9;top:0;right:0;left:0;display:flex;justify-content:space-between;padding:6px 12px;pointer-events:none}
+#top button{pointer-events:auto;background:none;min-width:44px;min-height:44px;font-weight:700;padding:8px}
+#top svg{width:26px;height:26px;margin:auto}
+#app{min-height:100%;position:relative}
+.s{min-height:100vh;min-height:100dvh;max-width:600px;margin:0 auto;padding:62px 20px 24px;display:flex;flex-direction:column;position:relative}
+.fim{margin-top:auto;padding-top:24px;display:grid;gap:10px}
+/* capa */
+.capa{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.capa .in{width:min(100%,720px);margin:0 auto;padding:54px 20px 22px;text-align:center}
+.capa h1{font-size:clamp(76px,23vw,168px);line-height:.84}
+.capa p{font-size:19px;font-weight:700;line-height:1.3;margin:20px auto 22px;max-width:23em}
+.bts{display:grid;gap:10px;max-width:420px;margin:0 auto}
+.breve{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 20px;border-radius:14px;background:#c9c2bd;color:#4b4441;font-weight:700;text-align:left}.breve span:last-child{flex:none;font-size:.88em}
+.povo{flex:1 0 270px;width:100%;position:relative}
+.povo{overflow:hidden}.povo svg{position:absolute;top:0;left:50%;width:2600px;height:570px;transform:translateX(-50%)}
+.eye{transition:transform .22s}.povo .eye{transform:translateX(5px)}.povo.e .eye{transform:translateX(-7px)}
+.povo .odd .eye{transform:translateX(-7px)}.povo.e .odd .eye{transform:translateX(5px)}
+/* jogadores */
+h2{font-size:38px}
+.add{display:flex;gap:8px;margin:18px 0 20px}
+.add input,#r{flex:1;width:100%;border:0;border-radius:14px;background:#fff;min-height:56px;padding:8px 16px;font-size:20px;font-weight:700}
+.add button{flex:none;width:auto;font-size:20px;padding:8px 18px;min-height:56px}
+.gente{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px 8px}
+.gente li{position:relative;text-align:center;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.gente svg{width:70px;margin:0 auto 5px}
+.gente button{position:absolute;top:-6px;right:0;width:44px;height:44px;background:none;padding:8px}
+.gente button i{display:block;width:26px;height:26px;border-radius:50%;background:var(--pt);color:#fff;font:700 17px/25px Figtree,sans-serif;margin:auto}
+.qt{display:flex;gap:8px;margin-top:10px}.qt button{flex:1;min-height:52px;border-radius:14px;border:3px solid var(--pt);background:none;font:400 22px "Lilita One",sans-serif}
+.qt button[aria-pressed=true]{background:var(--pt);color:#fff}
+/* passar */
+.passa{text-align:center;align-items:center}
+.passa .big{width:min(52vw,30vh,230px);margin:4vh auto 20px}
+.passa .lil{font-size:clamp(48px,15vw,80px);overflow-wrap:anywhere}
+.passa p{font-size:19px;font-weight:700;max-width:22em}.passa .fim{width:100%}
+/* responder */
+#gasta{position:fixed;inset:0;background:rgba(38,32,32,.17);transform-origin:0 0;transform:scaleX(0)}
+.resp{padding-top:58px}.resp>*{position:relative}
+.resp h2{font-size:clamp(30px,8.6vw,46px);min-height:3.06em;display:flex;align-items:center;justify-content:center;text-align:center;margin:4px 0 14px}
+#r{flex:none;min-height:64px;font:400 28px "Lilita One",sans-serif;text-align:center;border:4px solid var(--pt)}
+#r:focus{outline:none}
+.resp .l{display:flex;justify-content:space-between;align-items:center;margin:0 0 4px;font-weight:700}
+.resp .b{margin-top:10px}
+.urg h2{animation:tr .12s infinite}
+@keyframes tr{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+/* revelar */
+.rev{padding-bottom:120px}
+.rev h2{font-size:clamp(28px,7.6vw,40px);margin:4px 0 18px}
+.gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
+.gr button{text-align:left;background:#fff;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;position:relative;border:4px solid transparent}
+.gr .m,.gr .w{grid-column:1/-1}.gr .m .lil{font-size:32px}.gr .top .lil{font-size:clamp(40px,12vw,60px)}
+.gr .lil{font-size:24px;overflow-wrap:anywhere;padding-right:4px}
+.gr .so{background:var(--pt);color:#fff}
+.gr .sel{border-color:var(--pt);box-shadow:0 0 0 4px #ffd23f}
+.gr .ln{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:auto}
+.fs{display:flex;flex-wrap:wrap;gap:6px 10px}.fs span{display:grid;justify-items:center;font-size:14px;font-weight:700;line-height:1.1;overflow-wrap:anywhere;max-width:96px}
+.fs svg{width:38px;margin-bottom:3px}.so svg [stroke]{stroke:#fff}.so .porta{stroke:#fff;stroke-width:4}
+.pt{flex:none;font:400 30px/1 "Lilita One",sans-serif}
+.gen{flex:none;font:400 17px/1 "Lilita One",sans-serif;color:var(--pt);background:var(--or);border-radius:6px;padding:6px 8px;transform:rotate(-7deg)}
+.an button{animation:pop .38s cubic-bezier(.2,1.5,.4,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.dica{margin-top:16px;font-size:16px;min-height:3em}
+.mudo{margin-top:12px;font-weight:700}
+.pe{position:fixed;left:0;right:0;bottom:0;padding:22px 20px 20px;background:linear-gradient(transparent,var(--or) 20px)}
+.pe .b{max-width:560px;margin:0 auto;display:block}
+/* placar */
+.pl{display:grid;gap:8px;margin-top:20px}
+.pl li{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center;font-weight:700}
+.pl svg{width:42px}.pl .n{font-size:18px;line-height:1.1;overflow-wrap:anywhere;margin-bottom:5px}
+.pl .bar{height:14px;border-radius:7px;background:var(--pt);min-width:14px;transform-origin:0 0;animation:cresce .7s ease-out}
+@keyframes cresce{from{transform:scaleX(0)}}
+.pl .pt{min-width:1.4em;text-align:right}
+.ven{display:grid;grid-template-columns:minmax(110px,38%) 1fr;gap:18px;align-items:center}
+.ven .lil{font-size:clamp(38px,11vw,62px);overflow-wrap:anywhere;margin-bottom:8px}.ven p{font-weight:700;font-size:18px;line-height:1.3}
+.ven.dois{grid-template-columns:1fr}.ven .vs{display:flex;gap:6px}.ven .vs svg{width:100%;max-width:130px}
+.pre{background:var(--pt);color:#fff;border-radius:18px;padding:18px;margin-top:22px;display:grid;gap:18px}
+.pre li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.pre .av{display:flex}.pre svg{width:52px}.pre .av svg+svg{margin-left:-14px}
+.pre [stroke]{stroke:#fff}.pre .lil{font-size:22px;color:var(--or);margin-bottom:3px}.pre p{overflow-wrap:anywhere}
+@media(max-height:620px){.capa .in{padding-top:46px}.passa .big{margin:0 auto 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="top"><button id="sair" hidden>Sair</button><span></span><button id="som" aria-label="Som"></button></div>
+<div id="app"></div>
+<script src="../ponte.js"></script>
+<script src="../musica.js"></script>
+<script src="pedidos.js"></script>
+<script src="jogo.js"></script>
+<script src="../multi/config.js"></script>
+<script src="../multi/sala.js"></script>
+<script src="../multi/entrada.js"></script>
+<script src="../multi/seja-obvio.js"></script>
+</body></html>

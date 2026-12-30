@@ -1,0 +1,100 @@
+:root{--or:#f26f26;--pt:#262020;--tj:#a8370f;--am:#ffd23f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--or);color:var(--pt);color-scheme:light;font:500 17px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}svg,img{display:block}
+h1,h2,.lil{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(32px,9vw,42px)}h2+p{margin-top:6px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.b{display:grid;place-items:center;text-align:center;text-decoration:none;min-height:58px;padding:12px 22px;border-radius:14px;background:var(--pt);color:#fff;font:400 23px/1.1 "Lilita One",Figtree,sans-serif;width:100%}
+.b:active{transform:translateY(2px)}.b[disabled]{opacity:.4;cursor:default;transform:none}
+.b.cl{background:#fff;color:var(--pt)}
+[hidden]{display:none!important}
+#top{position:absolute;z-index:9;top:0;right:0;left:0;display:flex;justify-content:space-between;padding:6px 12px;pointer-events:none}
+#top button{pointer-events:auto;background:none;min-width:44px;min-height:44px;font-weight:700;padding:8px}
+#top svg{width:26px;height:26px;margin:auto}
+#app{min-height:100%;position:relative}
+.s{min-height:100vh;min-height:100dvh;max-width:600px;margin:0 auto;padding:60px 20px 24px;display:flex;flex-direction:column}
+.fim{margin-top:auto;padding-top:22px;display:grid;gap:10px}
+label,.lb{display:block;font-weight:700;margin:20px 0 6px}
+.cp{width:100%;border:0;border-radius:14px;background:#fff;min-height:56px;padding:10px 16px;font-size:20px;font-weight:700}
+.ln{display:flex;gap:8px}.ln .b{flex:none;width:auto;font-size:19px;min-height:56px;padding:8px 16px}
+.op{display:flex;gap:8px}.op button{flex:1;min-height:52px;padding:4px 6px;border-radius:14px;border:3px solid var(--pt);background:none;font:400 20px/1.1 "Lilita One",sans-serif}
+.op button[aria-pressed=true]{background:var(--pt);color:#fff}
+.av{font-weight:700;margin-top:10px;min-height:1.4em}
+/* parede */
+.muro{display:flex;flex-direction:column;overflow:hidden;position:relative}
+.fi{display:flex;gap:6px;background:var(--pt);padding:3px 0;margin-top:-1px;position:relative}
+.fi:first-child{padding-top:6px}
+.st{flex:1;background:var(--tj) repeating-linear-gradient(90deg,transparent 0 230px,var(--pt) 230px 236px);box-shadow:inset 0 5px 0 rgba(255,255,255,.16),inset 0 -6px 0 rgba(0,0,0,.18)}
+.fi:nth-last-child(odd) .st:last-child,.fi:nth-last-child(even) .st:first-child{flex-grow:3.2}
+.fi:nth-last-child(3n) .st,.fi:nth-last-child(3n+1) .tj{background-color:#97300b}
+.st:last-child{background-position:0 0}
+.tj{flex:none;width:min(80%,560px);min-height:66px;padding:12px 16px 14px;background:var(--tj);color:#fff;font-weight:700;font-size:17px;line-height:1.28;overflow-wrap:anywhere;box-shadow:inset 0 5px 0 rgba(255,255,255,.16),inset 0 -6px 0 rgba(0,0,0,.18);position:relative}
+.tj b{color:var(--am)}
+.tj.torto{transform:rotate(var(--r,-2.4deg)) translateX(5px);z-index:2;outline:6px solid var(--pt);background-color:#c2481c}
+.tj.torto{padding-right:44px}.capa .tj.torto{padding:0 4px}
+.tj.torto::after{content:"";position:absolute;right:12px;top:0;width:24px;height:44px;background:var(--pt);clip-path:polygon(40% 0,70% 0,52% 30%,84% 46%,46% 66%,60% 100%,26% 62%,54% 48%,22% 28%)}
+.cai{animation:cai .5s cubic-bezier(.5,0,.9,.6) backwards}
+@keyframes cai{0%{transform:translateY(-70vh) rotate(-7deg)}100%{transform:none}}
+.muro.bate{animation:bate .28s .5s}
+@keyframes bate{30%{transform:translateY(7px)}60%{transform:translateY(-3px)}}
+.treme{animation:treme .13s infinite}
+@keyframes treme{25%{transform:translate(-4px,1px) rotate(-.3deg)}75%{transform:translate(4px,-1px) rotate(.3deg)}}
+/* capa */
+.capa{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.topo{flex:1 0 auto;display:flex;align-items:flex-end;justify-content:center;padding-top:16px}
+.topo svg{flex:none;width:auto;aspect-ratio:924/1250;height:clamp(100px,20vh,260px);margin-bottom:-6px;margin-left:min(34vw,300px)}
+.eye{transition:transform .4s}
+.capa .muro{overflow:visible}
+.capa .tj{width:min(84%,700px);padding:0 4px;min-height:0;text-align:center;font:400 clamp(60px,min(23.5vw,13.4vh),176px)/1.02 "Lilita One",sans-serif}
+.capa .fi:nth-child(2) .tj{width:min(62%,480px)}.capa .torto::after{height:62%}
+.capa .fi:nth-child(3) .tj{animation-delay:.05s}.capa .fi:nth-child(2) .tj{animation-delay:.4s}.capa .fi:nth-child(1) .tj{animation-delay:.75s}
+.capa .torto.cai{animation-name:cait}
+@keyframes cait{0%{transform:translateY(-70vh) rotate(9deg)}80%{transform:none}}
+.baixo{width:min(100%,520px);margin:0 auto;padding:20px 20px 24px}
+.baixo p{font-size:18px;font-weight:700;line-height:1.35;margin-bottom:16px;text-align:center;text-wrap:balance}
+.bts{display:grid;gap:10px}
+.breve{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:8px 20px;border-radius:14px;background:#c9c2bd;color:#4b4441;font-weight:700;text-align:left}.breve span:last-child{flex:none;font-size:.88em}.breve{min-height:44px;padding:6px 20px}
+/* vez */
+.quem{display:flex;gap:16px;align-items:center;margin-bottom:14px;padding:12px 16px;background:#ffab6b;border:4px solid var(--pt);border-radius:20px}
+.quem svg{flex:none;width:72px;height:92px}.quem>div{flex:1}
+.quem .lil{font-size:clamp(32px,10vw,48px);overflow-wrap:anywhere}.quem p{font-weight:700}
+.papel{background:#fff;border-radius:16px;padding:16px 18px;font-size:18px;line-height:1.45;overflow-wrap:anywhere}
+.papel li+li{margin-top:9px}.papel b{font-weight:700}
+.prox{display:grid;gap:12px;background:var(--pt);color:#fff;border-radius:16px;padding:16px 18px;margin-top:12px}
+.prox .lil{font-size:28px;color:var(--or)}
+.pal{display:inline-block;background:var(--am);color:var(--pt);font:400 24px/1 "Lilita One",sans-serif;padding:9px 13px 10px;border-radius:5px;overflow-wrap:anywhere;box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
+.pal.ok{background:#fff}.pal.ok::after{content:" ✓"}
+.est{font-weight:700;margin-top:12px;font-size:16px}
+/* escrever */
+.esc{padding-top:54px}
+.rel{height:16px;border:3px solid var(--pt);border-radius:9px;overflow:hidden;margin-bottom:12px}
+.rel i{display:block;height:100%;background:var(--pt);transform-origin:0 0}
+.esc.acabou .rel{background:var(--pt)}
+.esc h2{font-size:clamp(30px,8.6vw,42px)}.esc .di{font-weight:700;margin:2px 0 10px}
+.esc textarea{resize:none;height:116px;font-size:20px;line-height:1.35;border:4px solid var(--pt)}.esc textarea:focus{outline:none}
+.usa{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:10px 0;font-weight:700}
+/* assentar */
+.as{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.as .muro{height:46vh;justify-content:flex-start;padding-top:90px}.as .muro::before{content:"";margin-top:auto}
+.as .em{width:min(100%,600px);margin:0 auto;padding:18px 20px 24px;flex:1;display:flex;flex-direction:column}
+.as h2{font-size:clamp(26px,7.4vw,36px);margin-bottom:14px}
+.chs{display:flex;flex-wrap:wrap;gap:12px 10px}.chs .pal{min-height:48px;font-size:24px}
+/* leitura */
+.le{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.le .muro{flex:1 1 0;min-height:0;padding-top:58px;overflow:clip}.fi{flex:none}.le .muro::before{content:"";margin-top:auto}
+.le .em{flex:none;position:relative;z-index:5;background:var(--or);border-top:6px solid var(--pt);padding:14px 20px 20px}
+.le .em>div{width:min(100%,560px);margin:0 auto;display:grid;gap:12px}
+.le .ql{display:flex;gap:12px;align-items:center}.le .ql svg{flex:none;width:52px;height:66px}.le .ql>div{flex:1}.le .ql .lil{font-size:26px;overflow-wrap:anywhere}
+/* final */
+.folha{background:#fff;border-radius:16px;padding:18px;font-size:18px;line-height:1.5;overflow-wrap:anywhere;margin-top:14px}
+.folha li+li{margin-top:8px}.folha small{font-size:14px;font-weight:700;white-space:nowrap}
+.arte{width:100%;border-radius:12px;margin-top:8px;border:4px solid var(--pt)}
+.nota{font-size:16px;margin-top:8px}
+@media(max-height:710px){.capa .tj{font-size:min(23.5vw,11.6vh)}.topo svg{height:17vh}.baixo{padding:14px 20px 16px}.baixo p{font-size:16px;margin-bottom:12px}.bts{gap:8px}.bts .b{min-height:50px;padding:8px;font-size:21px}.as .muro{height:36vh}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+/* capa com quatro botões: a parede encolhe para tudo caber */
+@media(max-height:800px){.capa .tj{font-size:min(19.5vw,9.4vh)}.topo svg{height:12vh}.baixo{padding-top:12px;padding-bottom:20px}.baixo p{margin-bottom:10px}.capa .bts{gap:7px}.capa .bts .b{min-height:46px;padding:6px 8px;font-size:20px}.capa .breve{min-height:40px}}

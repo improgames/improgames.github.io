@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta name="robots" content="noindex"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contar até 10</title>
+<meta name="claude:search" content="Jogo de atenção em português, para uma pessoa, no celular ou no computador. Várias vozes, cada uma uma linha colorida, contam até 10 sem combinar a ordem: o jogador percebe qual linha treme antes de falar e diz o próximo número no silêncio. Cada número vira um anel e a contagem termina em um desenho; se duas vozes falam juntas, vira um nó e volta para o 1. Visual abstrato de linhas coloridas em fundo preto. Também: exercício de improviso, counting to ten, parecido com The Mind.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Lilita+One&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="hud" hidden><button id="sair" aria-label="Sair da partida"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b id="cn"></b></div>
+<button id="som"></button>
+<div id="dock" hidden><p id="aviso" role="status"></p><button id="falar"></button><div id="vz"></div></div>
+<div id="tela"></div>
+<script src="../ponte.js"></script>
+<script src="../musica.js"></script>
+<script src="vozes.js"></script><script src="jogo.js"></script>
+</body></html>

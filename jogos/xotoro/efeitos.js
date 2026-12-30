@@ -1,0 +1,26 @@
+// Xotoro: sons e desenhos que aparecem na roda. Coordenadas do palco (420 de largura).
+const FX=document.getElementById('fx');
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+let mudo=false,ac=null;
+const som=(f0,f1,d=.18,tipo='square',v=.05,quando=0)=>{if(mudo)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();const t=ac.currentTime+quando,o=ac.createOscillator(),g=ac.createGain();o.type=tipo;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
+const SONS={ya:()=>som(900,240,.13,'sawtooth',.05),rondon:()=>{som(260,800,.16,'triangle',.1);som(800,260,.18,'triangle',.1,.15)},shiva:()=>{som(1500,120,.25,'sawtooth',.05);som(90,50,.2,'square',.06,.03)},boing:()=>{som(140,520,.12,'triangle',.14);som(520,180,.25,'triangle',.12,.12)},
+bada:()=>[0,.3,.6].forEach(q=>{som(180,760,.2,'triangle',.13,q);som(2200,900,.04,'square',.04,q+.02)}),dj:()=>{som(300,900,.07,'sawtooth',.05);som(900,250,.1,'sawtooth',.05,.08);som(300,1000,.09,'sawtooth',.05,.2)},giro:()=>som(400,1500,.42,'sine',.1),head:()=>{som(520,520,.09,'sine',.1);som(390,390,.14,'sine',.1,.1)},
+ram:()=>[0,.14,.28,.42,.7,.84,.98].forEach((q,i)=>{som([110,110,147,165][i%4],[110,110,147,165][i%4],.13,'sawtooth',.08,q);som(180,50,.06,'square',.06,q)}),erro:()=>{som(300,90,.35,'sawtooth',.06)},vez:()=>som(700,950,.07,'sine',.07),nivel:()=>[523,659,784].forEach((f,i)=>som(f,f,.12,'triangle',.09,i*.1))};
+const toca=k=>SONS[k]&&SONS[k]();
+const poe=(h,ms)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=h;FX.append(g);if(ms)setTimeout(()=>g.remove(),ms);return g};
+const limpa=()=>FX.innerHTML='';
+const K='#1b1817';
+const risco=(d,cor,w=9,e='')=>`<path class="traco" pathLength="1" d="${d}" fill="none" stroke="${K}" stroke-width="${w+8}" stroke-linecap="round" stroke-linejoin="round" ${e}/><path class="traco" pathLength="1" d="${d}" fill="none" stroke="${cor}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${e}/>`;
+const zig=(a,b,n=6,j=11)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;let s=`M${a}`;for(let i=1;i<n;i++){const o=(i%2?1:-1)*j;s+=`L${a[0]+dx*i/n-dy/L*o} ${a[1]+dy*i/n+dx/L*o}`}return s+`L${b}`};
+// curva que se afasta (ou se aproxima) do centro da roda
+const arco=(a,b,k)=>{const dx=b[0]-a[0],dy=b[1]-a[1];return[(a[0]+b[0])/2+dy*k,(a[1]+b[1])/2-dx*k]};
+const estouro=(x,y,r,cor)=>{let s='';for(let i=0;i<20;i++){const q=i*Math.PI/10,R=i%2?r*.58:r*(i%4?1:.86);s+=(i?'L':'M')+(x+Math.cos(q)*R).toFixed(1)+' '+(y+Math.sin(q)*R).toFixed(1)}return `<path class="pop" d="${s}Z" fill="${cor}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`};
+const grito=(t,x,y,cor='#fff',z=27,rot=-7)=>{const m=t.length*z*.42;x=Math.max(m+4,Math.min(416-m,x));return `<g transform="rotate(${rot} ${x} ${y})"><text class="pop" x="${x}" y="${y}" text-anchor="middle" font-family="Chango,'Lilita One'" font-size="${z}" fill="${cor}" stroke="${K}" stroke-width="9" paint-order="stroke" stroke-linejoin="round">${t}</text></g>`};
+const icone=(k,x,y,z,cl='')=>`<svg x="${x-z/2}" y="${y-z/2}" width="${z}" height="${z}" viewBox="0 0 100 100" overflow="visible"><g class="${cl}">${SIM[k]}</g></svg>`;
+const ESTRELA=`<path d="M0 -17L5 -5L17 0L5 5L0 17L-5 5L-17 0L-5 -5Z" fill="#dfe6ee" stroke="${K}" stroke-width="3.6" stroke-linejoin="round"/><circle r="3.4" fill="${K}"/>`;
+const DISCO=`<circle r="19" fill="#2b2733" stroke="${K}" stroke-width="3.6"/><path d="M-12 -4A12.500 12.500 0 0 1 -3 -12M12 4A12.500 12.500 0 0 1 3 12" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round"/><circle r="6.500" fill="#f26f26" stroke="${K}" stroke-width="2.600"/>`;
+const nota=(x,y,c='#fff')=>`<g class="pop"><path d="M${x} ${y}V${y-20}L${x+13} ${y-24}V${y-5}" fill="none" stroke="${K}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x-4}" cy="${y}" r="6.5" fill="${c}" stroke="${K}" stroke-width="3.4"/><circle cx="${x+9}" cy="${y-4}" r="6.5" fill="${c}" stroke="${K}" stroke-width="3.4"/><path d="M${x} ${y}V${y-20}L${x+13} ${y-24}V${y-5}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g>`;
+// voa(forma, a, meio, b, ms, voltas): objeto numa curva
+const voa=(f,a,m,b,ms,voltas=2)=>new Promise(ok=>{const g=poe(f),t0=performance.now();const q=t=>{let u=Math.min(1,(t-t0)/ms);u=Math.max(0,u);const v=1-u,x=v*v*a[0]+2*u*v*m[0]+u*u*b[0],y=v*v*a[1]+2*u*v*m[1]+u*u*b[1];g.setAttribute('transform',`translate(${x} ${y}) rotate(${u*360*voltas})`);if(u<1&&g.isConnected)requestAnimationFrame(q);else{g.remove();ok()}};requestAnimationFrame(q);setTimeout(()=>{g.remove();ok()},ms+400)});
+const rabo=(a,m,b,cor)=>[-9,0,9].map((o,i)=>`<path class="traco" pathLength="1" style="animation-delay:${i*40}ms" d="M${a[0]} ${a[1]+o}Q${m[0]} ${m[1]+o} ${b[0]} ${b[1]+o*.3}" fill="none" stroke="${i==1?K:cor}" stroke-width="${i==1?4:5.500}" stroke-linecap="round"/>`).join('');
+const molinha=(x,y,h,w=11,n=4)=>{let s=`M${x} ${y}`;for(let i=1;i<=n*2;i++)s+=`L${x+(i%2?w:-w)} ${y+h*i/(n*2)}`;return s};

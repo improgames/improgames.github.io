@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>O Bar - O Jogo</title>
+<meta name="claude:search" content="O Bar - O Jogo: jogo de pega-pega em pixel art, estilo arcade 16-bit, dentro de um bar com cortina de veludo e plateia. Escolha um dos clientes, batize o bar, beba fiado, fuja do garçom Marcell e apague a luz para sumir. Tem Modo Saideira, em que você é o garçom. Funciona no celular e no teclado.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3a0813">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+20&family=Press+Start+2P&display=swap">
+<style>
+:root{color-scheme:dark;--vinho:#3a0813;--veludo:#a5152c;--ouro:#ffd34d;--creme:#fff3dc;--breu:#1f0b14;--mad:#6d3a22}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--vinho);color:var(--creme);font:400 21px/1.25 "Jersey 20",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+h1,h2{font:400 22px/1.35 "Press Start 2P",monospace;color:var(--ouro);text-shadow:3px 3px 0 var(--breu);text-wrap:balance;text-align:center}
+[hidden]{display:none!important}
+button{font:400 23px/1 "Jersey 20",system-ui,sans-serif;color:var(--breu);background:var(--ouro);border:3px solid var(--breu);box-shadow:inset 0 -5px 0 #c98a1e,inset 0 3px 0 #fff0a8,0 4px 0 rgba(0,0,0,.4);padding:12px 20px 15px;min-height:52px;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 #c98a1e,0 1px 0 rgba(0,0,0,.4)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8be0ff;outline-offset:3px}
+button.b{background:var(--veludo);color:var(--creme);box-shadow:inset 0 -5px 0 #6a0a1b,inset 0 3px 0 #ea4a55,0 4px 0 rgba(0,0,0,.4)}
+button.c{background:var(--mad);color:var(--creme);box-shadow:inset 0 -5px 0 #43200f,inset 0 3px 0 #a8653a,0 4px 0 rgba(0,0,0,.4)}
+#jogo{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;touch-action:none}
+#palco{position:relative;overflow:hidden;background:#14060d}
+#palco canvas{position:absolute;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
+#texto{pointer-events:none}
+#topo{position:absolute;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 0 calc(10px + env(safe-area-inset-left));display:flex;gap:8px;align-items:flex-start;z-index:2}
+.ficha{background:var(--breu);border:2px solid var(--ouro);padding:5px 10px 7px;line-height:1.15}
+#conta{display:block;color:var(--ouro);font-size:25px;font-variant-numeric:tabular-nums}
+#meta{font-size:18px}
+#marcas{margin-left:auto;display:flex;gap:4px;background:#fbf8f0;border:2px solid var(--breu);border-top:7px solid #5c6478;padding:5px}
+#marcas:empty{visibility:hidden}
+#marcas i{width:18px;height:24px;background:#d8dfea;position:relative}
+#marcas i.x{background:var(--veludo)}
+#marcas i.x::after{content:"";position:absolute;inset:4px 2px;background:linear-gradient(45deg,transparent 42%,#fff 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#fff 42% 58%,transparent 58%)}
+.ic{min-height:44px;width:44px;padding:0;display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px;fill:currentColor}.som .n{display:none}.som.off .n{display:block}.som.off .s{display:none}
+#efeito{position:absolute;z-index:2;left:50%;bottom:12px;transform:translateX(-50%);width:min(300px,64%);text-align:center;text-shadow:2px 2px 0 var(--breu),-1px -1px 0 var(--breu);pointer-events:none}
+#efeito i{display:block;height:12px;border:3px solid var(--breu);background:linear-gradient(90deg,var(--k) calc(var(--v)*100%),#4d1a27 0)}
+#faixa{position:absolute;z-index:3;left:0;right:0;bottom:58px;padding:9px 16px 11px;background:var(--veludo);border-block:4px solid var(--ouro);text-align:center;opacity:0;transform:scaleY(.2);transition:opacity .15s,transform .18s;pointer-events:none}
+#faixa.on{opacity:1;transform:none}
+#faixa b{display:block;font:400 20px/1.4 "Press Start 2P",monospace;color:var(--ouro);text-shadow:3px 3px 0 var(--breu)}
+#mesa{position:relative;height:0}
+#alavanca{position:absolute;width:112px;height:112px;border-radius:50%;background:rgba(31,11,20,.55);border:4px solid var(--ouro);transform:translate(-50%,-50%);display:none;place-items:center;pointer-events:none;z-index:4}
+#bola{width:50px;height:50px;border-radius:50%;background:var(--veludo);border:4px solid var(--breu);box-shadow:inset 0 5px 0 #ea4a55}
+#corte{position:absolute;z-index:4;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:112px;height:112px;border-radius:50%;padding:0;font-size:17px;background:conic-gradient(var(--ouro) calc(var(--c,0)*360deg),#6d3a42 0);box-shadow:inset 0 0 0 7px var(--breu),0 5px 0 rgba(0,0,0,.4);display:grid;place-content:center;justify-items:center;gap:2px;color:var(--creme);touch-action:none}
+#corte::before{content:"";position:absolute;inset:12px;border-radius:50%;background:#5a2230}
+#corte>*{position:relative}#corte svg{width:34px;height:34px;fill:#c9a0a0}
+#corte span{max-width:78px}
+#corte.cheio::before{background:var(--veludo)}#corte.cheio svg{fill:var(--ouro)}
+#corte.nao{animation:nao .25s}@keyframes nao{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.t{position:absolute;inset:0;z-index:6;overflow:auto;padding:calc(18px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));display:grid;align-content:safe center;justify-items:center;gap:16px;background:rgba(58,8,19,.94)}
+.t>*{max-width:680px}
+[data-t=menu]{background:linear-gradient(rgba(31,5,14,.35),rgba(31,5,14,.8));gap:20px}
+#logo{width:min(330px,74vw,58vh);height:auto;image-rendering:pixelated;display:block}
+.menu{display:grid;gap:10px;width:min(300px,82vw)}
+.lin{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px;width:100%;max-width:640px}
+#grade button,#drinks button{padding:6px 4px 9px;font-size:20px;background:#5a1322;color:var(--creme);box-shadow:none;display:grid;justify-items:center;gap:2px}
+#grade canvas{width:68px;height:104px;image-rendering:pixelated}
+#grade [aria-pressed=true],#drinks [aria-pressed=true]{background:var(--ouro);color:var(--breu)}
+.dom{text-align:center}.dom b{color:var(--ouro);font-size:26px}
+#drinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:440px}
+#drinks button{align-content:start;text-align:center;gap:8px;padding:12px 4px}
+#drinks canvas{width:26px;height:34px;image-rendering:pixelated}
+label{display:grid;gap:6px;width:min(440px,100%)}
+input{font:400 17px "Press Start 2P",monospace;text-transform:uppercase;background:#2a0b1a;color:var(--ouro);border:4px solid #d9a52e;padding:14px;width:100%;text-align:center;border-radius:0;-webkit-user-select:text;user-select:text}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;width:100%}
+.cartoes div{background:#5a1322;padding:12px 16px 14px}.cartoes b{color:var(--ouro);font-size:25px;display:block}
+#nota{background:#fbf8f0;color:#2a1420;width:min(340px,100%);padding:18px 18px 22px;display:grid;gap:5px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px))}
+#nota>b{font:400 15px "Press Start 2P",monospace;text-align:center;padding-bottom:8px;border-bottom:3px dashed #b9a9a0}
+#nota div{display:flex;justify-content:space-between;gap:12px}#nota .tot{border-top:3px dashed #b9a9a0;padding-top:8px;font-size:28px}#nota .rec{color:#a5152c}
+#fimB{margin:-24px 0 -4px;width:208px;height:224px;image-rendering:pixelated}
+dl{display:grid;grid-template-columns:auto auto;gap:3px 16px;justify-content:center}dt{color:var(--ouro);text-align:right}dd{margin:0}.txt{text-align:center;display:grid;gap:8px}
+body:not([data-tela=jogo]):not([data-tela=pausa]) :is(#topo,#corte,#alavanca,#efeito){visibility:hidden}
+#jogo[data-fase=palco] :is(#topo,#corte,#alavanca){visibility:hidden}
+[data-modo=saideira] #corte{display:none}
+[data-t=start]{position:absolute;inset:0;z-index:8;background:#000}#start{position:absolute;inset:0;width:100%;background:none;border:0;box-shadow:none;transform:none;color:#e0201c;font:400 18px "Press Start 2P",monospace;animation:pisca 1.1s steps(2,jump-none) infinite}#start:focus-visible{outline:none}@keyframes pisca{to{color:#5a0c0c}}
+[data-t=intro]{position:absolute;inset:0;z-index:8;background:#000}#abertura{width:100%;height:100%;display:block;cursor:pointer}
+b,strong{font-weight:400}.dom strong{color:var(--ouro)}
+[data-t=elenco] .lin{position:sticky;bottom:0}#grade button{padding-inline:0}@media(max-height:480px){[data-t=elenco] .lin{position:static}}@media(max-height:700px){[data-t=elenco] .dom{display:none}}@media(max-width:380px){#grade button{font-size:18px}}
+#carrega{position:absolute;inset:0;z-index:9;display:grid;place-content:center;background:var(--vinho);font:400 16px "Press Start 2P",monospace;color:var(--ouro)}.pronto body:not([data-tela=jogo]):not([data-tela=pausa]) :is(#topo,#corte,#alavanca,#efeito){visibility:hidden}
+#jogo[data-fase=palco] :is(#topo,#corte,#alavanca){visibility:hidden}
+[data-modo=saideira] #corte{display:none}
+[data-t=start]{position:absolute;inset:0;z-index:8;background:#000}#start{position:absolute;inset:0;width:100%;background:none;border:0;box-shadow:none;transform:none;color:#e0201c;font:400 18px "Press Start 2P",monospace;animation:pisca 1.1s steps(2,jump-none) infinite}#start:focus-visible{outline:none}@keyframes pisca{to{color:#5a0c0c}}
+[data-t=intro]{position:absolute;inset:0;z-index:8;background:#000}#abertura{width:100%;height:100%;display:block;cursor:pointer}
+b,strong{font-weight:400}.dom strong{color:var(--ouro)}
+#carrega{display:none}
+@media(pointer:coarse){#alavanca{display:grid;left:86px;top:auto;bottom:-30px}
+ #alavanca:not(.solta){left:86px;top:calc(100% - 96px);bottom:auto;opacity:.75}
+ @media(orientation:portrait){#jogo{grid-template-rows:minmax(0,1fr) calc(200px + env(safe-area-inset-bottom))}#mesa{height:auto;background:repeating-linear-gradient(#6d3a22 0 26px,#5a2d1d 26px 30px);border-top:6px solid #d08a55}#corte{font-size:20px;width:132px;height:132px;bottom:calc(32px + env(safe-area-inset-bottom));right:26px}#alavanca:not(.solta){left:100px;top:calc(100% - 100px - env(safe-area-inset-bottom));opacity:1}#efeito{bottom:14px}}}
+@media(max-height:480px){.t{gap:10px}[data-t=menu]{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:34px}#faixa{bottom:48px;padding:6px}h1,h2{font-size:18px}#fim{grid-template-columns:auto auto}}
+@media(prefers-reduced-motion:reduce){#start{animation:none}#faixa{transition:none}#corte.nao{animation:none}}
+</style>
+</head>
+<body data-tela="start">
+<div id="jogo">
+  <div id="palco"><canvas id="tela"></canvas><canvas id="texto"></canvas><div id="faixa" role="status"></div>
+    <div id="efeito" hidden><span></span><i></i></div></div>
+  <div id="mesa"></div>
+  <div id="topo"><div class="ficha"><span id="conta">R$ 0</span><span id="meta"></span></div><div id="marcas" role="img"></div>
+    <button class="ic c som" aria-label="Desligar o som"><svg class="s" viewBox="0 0 16 16"><path d="M1 5h3l4-4v14l-4-4H1zM10 5h2v6h-2zM13 3h2v10h-2z"/></svg><svg class="n" viewBox="0 0 16 16"><path d="M1 5h3l4-4v14l-4-4H1zM10 5h2v2h2V5h2v2h-2v2h2v2h-2V9h-2v2h-2V9h2V7h-2z"/></svg></button>
+    <button class="ic c" id="pausar" aria-label="Pausar"><svg viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button></div>
+  <div id="alavanca"><div id="bola"></div></div>
+  <button id="corte"><svg class="luz" viewBox="0 0 16 16"><path d="M5 1h6v1h2v6h-2v2H5V8H3V2h2zM6 11h4v1H6zM6 13h4v2H6z"/></svg><span id="rotulo">Corta!</span></button>
+</div>
+
+<section data-t="start"><button id="start">PRESS START</button></section>
+<section data-t="intro" hidden><canvas id="abertura" role="img" aria-label="Improclube"></canvas></section>
+
+<section class="t" data-t="menu" hidden><h1 hidden>O Bar - O Jogo</h1><img id="logo" src="logo.png" alt="O Bar, o jogo!" width="332" height="221">
+  <div class="menu"><button data-vai="elenco">Jogar sozinho</button><button class="b" id="saideiraB">Modo Saideira</button><button class="c" data-vai="como">Como jogar</button><button class="c" data-vai="creditos">Créditos</button></div></section>
+
+<section class="t" data-t="elenco" hidden><h2>Quem vai pro bar?</h2><div id="grade"></div><div class="dom"><b id="nomeQ"></b></div>
+  <div class="lin"><button class="c" data-vai="menu">Voltar</button><button data-vai="plateia">Entrar no bar</button></div></section>
+
+<section class="t" data-t="plateia" hidden><h2>Batize o bar</h2><label for="nomeBar">Nome do bar<input id="nomeBar" maxlength="14" autocomplete="off" spellcheck="false"></label>
+  <p>Drink do dia</p><div id="drinks"></div><p class="txt" id="dBom"></p>
+  <div class="lin"><button class="c" data-vai="elenco">Voltar</button><button class="b" id="dado">Sortear nome</button><button id="abrir">Abrir o bar</button></div></section>
+
+<section class="t" data-t="como" hidden><h2>Regras do bar</h2><div class="cartoes">
+  <div><b>Beba</b>25 cervejas e chega a saideira.</div>
+  <div><b>Fuja</b>Se o Marcell te pegar três vezes, você paga a conta. Quando aparecer o “!”, saia da frente.</div>
+  <div><b>Apague a luz</b>Cinco cervejas enchem o botão. No escuro, ele te perde.</div></div>
+  <p class="txt">Celular: arraste para andar. Teclado: setas para andar, espaço para apagar a luz.</p><button data-vai="menu" autofocus>Voltar</button></section>
+
+<section class="t" data-t="creditos" hidden><h2>Créditos</h2><div class="txt"><p>Criação e direção do jogo: Luke Fouyer</p><p>Baseado no espetáculo de improviso “O Bar”, dirigido por Michelle Gallindo</p></div>
+  <dl><dt>Marcell Garçô</dt><dd>Leo Castilhos</dd><dt>Zeca Carioca</dt><dd>Luke Fouyer</dd><dt>Cris do Lero Lero</dt><dd>Júlia Delgado</dd><dt>Jorginho Lambari</dt><dd>Nohan Gonzalez</dd><dt>Julinho Bagaça</dt><dd>Fiori Bazarello</dd><dt>Tifanny Prada</dt><dd>Gabriela Kleiner</dd><dt>Cátia Nohcega</dt><dd>Bartira</dd><dt>Vitin da 16</dt><dd>Henri Matteo</dd><dt>Ritinha Purpurina</dt><dd>Luana Cattaneo</dd><dt>Suzy Love</dt><dd>Vicky Linhares</dd><dt>Valério Antonino</dt><dd>Raoni Bueno</dd><dt>Jucicleide</dt><dd>Giulia Miranda</dd></dl>
+  <div class="txt"><p>Músicas: “Garçom”, de Reginaldo Rossi, e “Saideira”, do Skank</p><p>@lukefouyer e @improclube</p></div><button data-vai="menu" autofocus>Voltar</button></section>
+
+<section class="t" data-t="pausa" hidden><h2>Pausa pro banheiro</h2><div class="menu"><button id="voltar" autofocus>Continuar</button><button class="b som">Som</button><button class="c" data-vai="menu">Sair do bar</button></div></section>
+
+<section class="t" id="fim" data-t="fim" hidden><div class="txt" style="justify-items:center"><canvas id="fimB" width="104" height="112" data-id="zeca"></canvas><h2 id="fimT"></h2></div><div id="nota"></div>
+  <div class="lin"><button class="c" data-vai="menu">Menu</button><button class="b" data-vai="elenco">Trocar personagem</button><button id="denovo" autofocus>Jogar de novo</button></div></section>
+<div id="carrega">Abrindo o bar...</div>
+<script src="../ponte.js"></script>
+<script src="js/quadros.js"></script><script src="js/dados.js"></script><script src="js/cenario.js"></script><script src="js/som.js"></script><script src="js/jogo.js"></script>
+</body>
+</html>
