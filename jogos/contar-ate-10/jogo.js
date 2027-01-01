@@ -14,15 +14,15 @@ const NUM = 'um dois três quatro cinco seis sete oito nove dez onze doze treze 
 // graca = se você falar nos primeiros ms do sinal, a outra voz engole o número em vez de atropelar
 // cinza = as vozes só mostram a cor depois de falar; anda = as vozes passeiam pela linha
 const RODAS = [
-  { nome: 'Aquecimento', quem: [0, 1, 2], demo: [0, 1, 2], ate: 10, voce: 3, sinal: 1150, forca: 1, pausa: [900, 2600], emenda: .2, blefe: 0, graca: 330 },
-  { nome: 'Mais uma voz', quem: [0, 3, 1, 2], demo: [3], ate: 10, voce: 3, sinal: 950, forca: .85, pausa: [700, 2300], emenda: .32, blefe: 0, graca: 300,
+  { nome: 'Aquecimento', quem: [0, 1, 2], demo: [0, 1, 2], ate: 21, voce: 5, sinal: 1250, forca: 1, pausa: [800, 2100], emenda: .15, blefe: 0, graca: 470 },
+  { nome: 'Mais uma voz', quem: [0, 3, 1, 2], demo: [3], ate: 21, voce: 5, sinal: 1080, forca: .92, pausa: [700, 2000], emenda: .22, blefe: 0, graca: 420,
     txt: 'Entrou a voz laranja. Ela não treme: antes de falar, ela estufa.' },
-  { nome: 'Tem voz que finge', quem: [0, 3, 1, 4, 2], demo: [4], ate: 10, voce: 3, sinal: 820, forca: .75, pausa: [600, 2100], emenda: .38, blefe: .4, graca: 280,
+  { nome: 'Tem voz que finge', quem: [0, 3, 1, 4, 2], demo: [4], ate: 21, voce: 5, sinal: 960, forca: .86, pausa: [600, 1900], emenda: .28, blefe: .3, graca: 370,
     txt: 'A verde afunda antes de falar. E agora algumas vozes se mexem e desistem.' },
-  { nome: 'Sem cor', quem: [0, 3, 1, 5, 4, 2], demo: [5], ate: 10, voce: 4, sinal: 780, forca: .7, pausa: [500, 1900], emenda: .42, blefe: .45, graca: 260, cinza: true,
-    txt: 'A lilás engrossa antes de falar. As vozes ficam cinza e só mostram a cor quando falam. Você precisa falar 4 vezes.' },
-  { nome: 'Até o 21', quem: [0, 3, 1, 5, 4, 2], demo: [0, 3, 4, 5], ate: 21, voce: 6, sinal: 760, forca: .68, pausa: [450, 1700], emenda: .45, blefe: .45, graca: 250, anda: true,
-    txt: 'As seis vozes, até o 21, e elas não param no lugar. Você precisa falar 6 vezes.' }];
+  { nome: 'Sem cor', quem: [0, 3, 1, 5, 4, 2], demo: [5], ate: 21, voce: 6, sinal: 880, forca: .8, pausa: [500, 1800], emenda: .34, blefe: .35, graca: 330, cinza: true,
+    txt: 'A lilás engrossa antes de falar. As vozes ficam cinza e só mostram a cor quando falam. Você precisa falar 6 vezes.' },
+  { nome: 'Ninguém para quieto', quem: [0, 3, 1, 5, 4, 2], demo: [0, 3, 4, 5], ate: 21, voce: 6, sinal: 800, forca: .74, pausa: [450, 1700], emenda: .4, blefe: .4, graca: 295, anda: true,
+    txt: 'São as seis vozes, e elas não param no lugar. Você precisa falar 6 vezes.' }];
 // o que cada roda ensina, dito quando o desenho fica pronto
 const LICAO = ['Escutar é metade da cena. Quem fica preparando a própria fala não percebe a do outro.',
   'Respirar tira a pressa. Com calma, você percebe quem está entrando antes da pessoa falar.',
@@ -71,8 +71,8 @@ function monta(quem) {                   // as vozes se espalham pela linha; o l
 }
 function medidas() {
   W = innerWidth; H = innerHeight; D = Math.min(devicePixelRatio || 1, 2.5); c.width = W * D; c.height = H * D;
-  const baixo = H <= 560, pe = $('.pe'), tf = Math.min(W * .19, H * .12, 130); document.documentElement.style.setProperty('--tf', tf + 'px');
-  const topo = baixo ? 46 : modo == 'capa' ? 50 + tf * 1.72 + 6 : 54, base = baixo ? H - 8 : H - (modo == 'jogo' ? 202 : pe ? pe.offsetHeight : 200);
+  const baixo = H <= 560, pe = $('.pe'), tf = Math.min(W * .42, H * .22, 210); document.documentElement.style.setProperty('--tf', tf + 'px');
+  const topo = baixo ? 46 : modo == 'capa' ? 44 + tf * .86 + 6 : 54, base = baixo ? H - 8 : H - (modo == 'jogo' ? 202 : pe ? pe.offsetHeight : 200);
   const larg = baixo ? W * .5 : W;
   R = { cx: larg / 2, cy: (topo + base) / 2, r: Math.max(40, Math.min(larg / 2 - 16, (base - topo) / 2 - 6, 330)) };
 }
@@ -183,7 +183,7 @@ function passo() {
   S.sinais = S.sinais.filter(z => T < z.ini + z.dur * 1.6); S.falas = S.falas.filter(f => T < f.ate + 100);
   const z = S.sinais.find(z => z.fala && T >= z.ini + z.dur);
   if (modo == 'capa') {
-    if (z) { const m = mudo; mudo = true; diz(z.i, lv); mudo = m; if (S.num == 10) { S.festa = T + 500; S.fimCapa = T + 3200 } }
+    if (z) { const m = mudo; mudo = true; diz(z.i, lv); mudo = m; if (S.num == LVCAPA.ate) { S.festa = T + 500; S.fimCapa = T + 3200 } }
     if (S.fimCapa && T > S.fimCapa) { novaCena(); agenda(lv, null, T) }
     return;
   }
@@ -242,17 +242,17 @@ addEventListener('keydown', e => { if (modo == 'jogo' && (e.key == ' ' || e.key 
 function tela(html, m) {
   modo = m; $('#tela').innerHTML = html; $('#hud').hidden = m == 'capa' || m == 'fim'; $('#dock').hidden = m != 'jogo'; if (m != 'jogo') avisa('');
 }
-const LVCAPA = { ate: 10, sinal: 900, forca: 1, pausa: [200, 900], emenda: .3, blefe: 0 };
+const LVCAPA = { ate: 21, sinal: 900, forca: 1, pausa: [200, 900], emenda: .3, blefe: 0 };
 let demos = [];
 const desenhos = () => mem.get('desenhos', {});
 function capa() {
   const max = Math.min(mem.get('max', 0), RODAS.length - 1), ds = desenhos(), algum = max || ds[0]; J = null; demos = [];
-  tela(`<div class="capa"><h1>Contar<br>até 10</h1><div class="pe"><div><p>Um exercício de escuta e presença. Várias vozes contam juntas, sem combinar a ordem. Respire, escute e sinta a hora de falar. Se duas falam juntas, volta para o 1.</p>
+  tela(`<div class="capa"><h1>21</h1><div class="pe"><div><p>Um exercício de escuta e presença. Várias vozes contam juntas até o 21, sem combinar a ordem. Respire, escute e sinta a hora de falar. Se duas falam juntas, volta para o 1.</p>
 ${algum ? `<div class="rd" role="group" aria-label="Escolher a roda">${RODAS.map((_, i) => `<button data-r="${i}" class="${ds[i] ? 'd' : ''}" ${i > max ? 'disabled' : ''} aria-label="Roda ${i + 1}">${ds[i] ? '<canvas></canvas>' : i + 1}</button>`).join('')}</div>` : ''}
 <button class="bt" id="jogar">${max ? `Continuar na roda ${max + 1}` : 'Jogar sozinho'}</button></div></div></div>`, 'capa');
   monta([0, 3, 1, 4, 2]); novaCena(); medidas(); agenda(LVCAPA, null, T);
   $('#jogar').onclick = () => { som.ok(); comeca(max) };
-  if (algum) { $('.rd').onclick = e => { const b = e.target.closest('button'); if (b) { som.ok(); comeca(+b.dataset.r) } }; $('.rd').querySelectorAll('canvas').forEach(cv => { const r = cv.parentNode.dataset.r; miniatura(cv, ds[r], RODAS[r].ate) }) }
+  if (algum) { $('.rd').onclick = e => { const b = e.target.closest('button'); if (b) { som.ok(); comeca(+b.dataset.r) } }; $('.rd').querySelectorAll('canvas').forEach(cv => { const r = cv.parentNode.dataset.r; miniatura(cv, ds[r], ds[r].length) }) }
 }
 function comeca(r) {
   if (!J || !J.jogo) J = { jogo: { voltas: 0, vitimas: {}, rodas: 0 } };
@@ -261,10 +261,10 @@ function comeca(r) {
   tela(`<div class="pe"><div><h2>${r ? lv.nome : 'Olhe as linhas'}</h2>
 ${lv.demo.length ? '<canvas aria-hidden="true"></canvas>' : ''}
 <p>${r ? lv.txt : 'Cada cor é uma voz. Quando a linha dela treme, ela vai falar. Tudo quieto? A hora é sua.'}</p>
-${r ? '' : '<p>Cada número vira um anel do desenho. Para completar, a contagem chega no 10 e você fala pelo menos 3 vezes, nunca duas seguidas.</p>'}
+${r ? '' : '<p>Cada número vira um anel do desenho. Para completar, a contagem chega no 21 e você fala pelo menos 5 vezes, nunca duas seguidas.</p>'}
 <button class="bt" id="vai">Começar</button></div></div>`, 'cartao');
   demos = lv.demo.length ? [{ cv: $('.pe canvas'), quem: lv.demo }] : [];
-  monta(lv.quem); novaCena(); const ds = desenhos(); if (ds[r]) S.aneis = refaz(ds[r]).map(a => (a.t = -1e9, a)); else if (r && ds[r - 1] && RODAS[r - 1].ate == lv.ate) S.aneis = []; medidas();
+  monta(lv.quem); novaCena(); const ds = desenhos(); if (ds[r]) S.aneis = refaz(ds[r].length == lv.ate ? ds[r] : []).map(a => (a.t = -1e9, a)); medidas();
   $('#vai').onclick = () => { som.ok(); demos = []; tela('', 'jogo'); medidas(); recomeca() };
 }
 function passou() {
@@ -272,17 +272,17 @@ function passou() {
   const arr = x => Math.round(x * 100) / 100, ds = desenhos(); ds[r] = S.aneis.map(a => [a.q, arr(a.b), arr(a.s)]); mem.set('desenhos', ds);
   mem.set('max', Math.max(mem.get('max', 0), Math.min(r + 1, RODAS.length - 1)));
   if (r == RODAS.length - 1) return fim(ds);
-  tela(`<div class="pe"><div><h2>${v ? 'Desenho completo!' : 'De primeira!'}</h2><p>${v ? `Foi preciso recomeçar ${v} ${v > 1 ? 'vezes' : 'vez'} até dar certo.` : 'A contagem chegou no 10 sem nenhum nó.'} Os anéis brancos são os seus.</p><p class="li">${LICAO[r]}</p><button class="bt" id="prox">Próxima roda</button></div></div>`, 'cartao');
+  tela(`<div class="pe"><div><h2>${v ? 'Desenho completo!' : 'De primeira!'}</h2><p>${v ? `Foi preciso recomeçar ${v} ${v > 1 ? 'vezes' : 'vez'} até dar certo.` : 'A contagem chegou no 21 sem nenhum nó.'} Os anéis brancos são os seus.</p><p class="li">${LICAO[r]}</p><button class="bt" id="prox">Próxima roda</button></div></div>`, 'cartao');
   medidas(); $('#prox').onclick = () => { som.ok(); comeca(r + 1) };
 }
 function fim(ds) {
   const { voltas, vitimas, rodas } = J.jogo, v = Object.keys(vitimas).sort((a, b) => vitimas[b] - vitimas[a])[0];
-  const inteiro = rodas == RODAS.length, rec = mem.get('rec', null), novo = inteiro && (rec === null || voltas < rec); if (novo) mem.set('rec', voltas);
+  const inteiro = rodas == RODAS.length, rec = mem.get('rec21', null), novo = inteiro && (rec === null || voltas < rec); if (novo) mem.set('rec21', voltas);
   const l = Object.keys(ds).sort();
-  tela(`<div class="fim"><div><h2>Vocês contaram até 21!</h2><p class="li">Ninguém combinou nada. Vocês respiraram, escutaram e estavam presentes.</p><div class="ob">${l.map(() => '<canvas></canvas>').join('')}</div>
+  tela(`<div class="fim"><div><h2>Vocês passaram por todas as rodas!</h2><p class="li">Ninguém combinou nada. Vocês respiraram, escutaram e estavam presentes.</p><div class="ob">${l.map(() => '<canvas></canvas>').join('')}</div>
 <p>${voltas ? `Foi preciso recomeçar ${voltas} ${voltas > 1 ? 'vezes' : 'vez'}` : 'Nenhum recomeço'}${rodas > 1 ? `, somando ${rodas} rodas` : ''}.${novo && rec !== null ? ' É o seu recorde!' : inteiro && rec !== null ? ` Seu recorde é ${rec}.` : ''}${v !== undefined ? ` A voz que você mais atropelou foi a ${VOZES[v].n}, ${vitimas[v]} ${vitimas[v] > 1 ? 'vezes' : 'vez'}.` : ''}</p>
 <div class="bts"><button class="bt" id="dnv">Jogar tudo de novo</button><button class="bt cl" id="ini">Voltar ao início</button></div></div></div>`, 'fim');
-  $('.ob').querySelectorAll('canvas').forEach((cv, k) => miniatura(cv, ds[l[k]], RODAS[l[k]].ate));
+  $('.ob').querySelectorAll('canvas').forEach((cv, k) => miniatura(cv, ds[l[k]], ds[l[k]].length));
   $('#dnv').onclick = () => { J = null; comeca(0) }; $('#ini').onclick = capa;
 }
 function desenhaDemos() {                // uma linha esticada mostrando o jeito da voz nova
