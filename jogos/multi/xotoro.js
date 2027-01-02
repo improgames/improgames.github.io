@@ -93,10 +93,10 @@ body.sala #quem [data-ir]{display:none}.p u i{display:inline-block;width:7px;hei
     const tem = new Map(roda.filter(p => p.g == g.n).map(p => [p.i, p])); J.g = { n: g.n, k: g.k, pes: g.pes, v: [...g.v], ac: g.ac, saiu: [...g.saiu] };
     roda = naFrente(g.ring.map(i => { const p = tem.get(i) || gente(i); p.g = g.n; tem.delete(i); return p })); [...$('#gente').children].forEach(e => roda.some(p => p.el == e) || e.remove());
     J.voce = roda.find(eMeu) || null; LUG = lugares(roda.length); pinta(); nat.arruma(0); tds('idle'); hud(); nomes(); maos();
-    const e = g.e, id = i => roda.find(p => p.i == i); J.E = { tipo: e.t, quem: id(e.q) || roda[0], de: id(e.f), dir: e.d || 1, rondon: e.r, fone: e.o };
+    const e = g.e, id = i => roda.find(p => p.i == i); J.E = { tipo: e.t, quem: id(e.q) || roda[0], de: id(e.f), dir: e.d || 1, rondon: e.r, fone: e.o, pulo: e.p };
     if (J.E.tipo != 'livre' && !J.E.de) J.E = { tipo: 'livre', quem: J.E.quem, de: null, dir: 1 };
   }
-  const agora = () => { const E = J.E; return { ...M.E, k: J.g.k, pes: J.g.pes, ring: anel(), v: J.g.v, ac: J.g.ac, saiu: J.g.saiu, e: { t: E.tipo, q: E.quem.i, f: E.de?.i, d: E.dir, r: E.rondon, o: E.fone } } };
+  const agora = () => { const E = J.E; return { ...M.E, k: J.g.k, pes: J.g.pes, ring: anel(), v: J.g.v, ac: J.g.ac, saiu: J.g.saiu, e: { t: E.tipo, q: E.quem.i, f: E.de?.i, d: E.dir, r: E.rondon, o: E.fone, p: E.pulo } } };
   const marcaDe = g => JSON.stringify([g.ring, g.v, g.e.t, g.e.q, g.e.f ?? null]);
   const publica = () => { if (Sala.dono && M.E.n == J.g.n) { M.E = agora(); Sala.est(M.E) } };
   // a foto do dono passou na frente ou discorda: vale a dele
@@ -130,7 +130,7 @@ body.sala #quem [data-ir]{display:none}.p u i{display:inline-block;width:7px;hei
     vez.carta = c => c == 'shiva' && vez.ok.includes(c) && !alvos(c, E, p).length ? avisa('Agora não sobra ninguém para o Shiva') : toque(c);
     const olho = setInterval(() => { if (!vivo()) return clearInterval(olho); if (r = acha(p)) vez?.fim({ fora: 1 }); else if (perdido()) { r = 'foto'; vez?.fim({ fora: 1 }) } }, 120);
     x = await s; clearInterval(olho); if (!vivo()) return; if (x.fora) return r || 'foto'; avisa('');
-    if (x.erro) { avisa((x.erro == 'tempo' ? 'Acabou o tempo. Valia ' : NOME(x.erro) + ' não valia. Era ') + junta(podem(E, p, vale(E)).map(NOME))); return grava({ x: x.erro }) }
+    if (x.erro) { const l = podem(E, p, vale(E)).map(NOME), cabe1 = l.length < 5; avisa(x.erro == 'tempo' ? 'Acabou o tempo' + (cabe1 ? '. Valia ' + junta(l) : '') : `${NOME(x.erro)} não valia` + (cabe1 ? '. Era ' + junta(l) : ' depois de um Ya')); return grava({ x: x.erro }) }
     if (x.carta != 'ram' && !cheio()) { J.poder++; poder(); if (cheio()) { toca('nivel'); J.avisoRam = 1 } }
     return grava(completa(x.carta, x.alvo, p));
   }
@@ -152,8 +152,8 @@ body.sala #quem [data-ir]{display:none}.p u i{display:inline-block;width:7px;hei
     }
   }
   function professorJoga(E, p) {                 // como maquina() de jogo.js, mas puxa a vez para quem está há mais tempo sem jogar
-    const ok = podem(E, p, vale(E)), peso = { ya: E.tipo == 'ya' ? 5 : 3, rondon: E.rondon ? .15 : 1.3, shiva: 2.6, boing: 3.2, bada: 3.5, dj: 1.2, giro: 3, head: 1.8 };
-    let t = ok.reduce((s, k) => s + peso[k], 0) * Math.random(), k = ok[0]; for (const c of ok) { t -= peso[c]; if (t <= 0) { k = c; break } }
+    const ok = podem(E, p, vale(E)), peso = { ya: E.tipo == 'ya' ? 5 : 3, rondon: E.rondon ? .15 : 1.3, shiva: 2.6, boing: 3.2, bada: 3.5, dj: 1.2, ai: 1.1, avo: .9, bisa: .8, giro: 3, head: 1.8 };
+    let t = ok.reduce((s, k) => s + (peso[k] ?? 1), 0) * Math.random(), k = ok[0]; for (const c of ok) { t -= peso[c] ?? 1; if (t <= 0) { k = c; break } }
     const al = alvos(k, E, p), h = al.filter(q => q.u).sort((a, b) => (J.sem[a.i] ?? -1) - (J.sem[b.i] ?? -1)); return { carta: k, alvo: h.length && chance(.65) ? h[0] : sorteia(al) };
   }
   async function encena(r, E, p, vivo) {

@@ -11,6 +11,8 @@ dj:{h:[[36,176],[150,74]],m:1,g:['aberta',0],a:[90,0],disco:1,front:1,ouv:1},
 giro:{h:[[14,128],[186,128]],m:2,g:['aberta','aberta'],a:[180,0],giro:1},
 head:{h:[[60,72],[140,72]],m:0,front:1,fone:1,ouv:2},
 ram:{h:[[36,46],[164,46]],m:1,g:['chifre','chifre'],a:[-90,-90],alto:1},
+aro:{h:[[66,80],[134,80]],m:1,front:1,aro:1},
+velho:{h:[[74,180],[150,186]],m:1,lean:9,vara:1},
 xot:{h:[[93,146],[109,150]],m:1,front:1},
 palma:{h:[[91,148],[109,148]],m:2,front:1},
 viva:{h:[[34,40],[166,40]],m:2,g:['aberta','aberta'],a:[-100,-80],alto:1},
@@ -78,12 +80,13 @@ return {b:`<g transform="${sc}">${H.b}</g>`,f:`${orelha(-1)}${orelha(1)}${ch(d,P
 const LOGO=`<g transform="translate(100 164) scale(1.02)"><path d="M-13 -9L0 -16V13L-13 20Z" fill="${I}"/>${ln('M0 -11H12V13H0',2.4)}<circle cx="6.5" cy="-2" r="2" fill="${I}"/>${ln('M-4 9Q4 12 9 5',2.6)}</g>`;
 function R2(q,po,vb){const p=typeof po=='string'?PO[po]:po,[w,h]=CAB[q.cab||'redonda'],lg=q.lg||1,alt=q.alt||0,cy=86-alt,OM=22*lg,sh=[[100-OM,138-alt*.6],[100+OM,138-alt*.6]];
 let H=p.h.map((a,j)=>p.ouv&&(p.ouv==2||j==1)?[100+(j?1:-1)*(w+7),cy+4]:[...a]);if(po=='idle')H=[[56-(lg-1)*40,190],[144+(lg-1)*40,190]];if(po=='bada')H=[[72,4],[128,4]];if(po=='ram')H=[[30,40],[170,40]];if(po=='susto')H=[[26,118],[174,118]];
+if(p.aro)H=[[64,cy+2],[136,cy+2]];
 const arm=j=>{const d=braco(...sh[j],H[j],j?1:-1,40),t=p.g&&p.g[j],m=t&&t!='punho',a=p.a?p.a[j]:0,L=230;
 return `${ln(d,14)}${ln(d,7.4,PAP)}<path d="${d}" fill="none" stroke="${I}" stroke-width="20" pathLength="100" stroke-dasharray="37 200"/><path d="${d}" fill="none" stroke="${OR}" stroke-width="13.4" pathLength="100" stroke-dasharray="33.5 200"/><circle cx="${sh[j][0]}" cy="${sh[j][1]}" r="7.6" fill="${OR}"/>${q.tat?`<path d="${d}" fill="none" stroke="${I}" stroke-width="7" pathLength="100" stroke-dasharray="0 ${j?50:58} 2 3 2 4 5 200"/>`:''}${m?dedos(t,H[j],a,I,10,1.2)+dedos(t,H[j],a,PAP,4,1.2):''}<circle cx="${H[j][0]}" cy="${H[j][1]}" r="9" fill="${PAP}" stroke="${I}" stroke-width="3.4"/>${m?dedos(t,H[j],a,PAP,4,1.15):''}`};
 const C=cabeca(q,p),arms=arm(0)+arm(1),al=p.front||p.alto,y0=128-alt*.6,B=34*lg,T=24*lg;
 const corpo=p.belly?`M${100-T} ${y0}Q100 ${y0-6} ${100+T} ${y0}L${100+B+14} 166Q${100+B} 206 100 206Q${100-B} 206 ${100-B-14} 166Z`:`M${100-T} ${y0}Q100 ${y0-6} ${100+T} ${y0}L${100+B} 198Q100 205 ${100-B} 198Z`;
 const tor=`translate(100 ${cy})`;
-return wrap(p,`<g filter="url(#tre)">${p.giro?ln('M22 206A80 20 0 0 0 176 212M44 236A60 14 0 0 0 150 240',3.6):''}<g transform="${tor}">${C.b}</g>${ln('M88 196Q82 220 86 240M112 196Q118 220 114 240',15)}${ln('M88 196Q82 220 86 240M112 196Q118 220 114 240',8.4,q.calca||'#4a4458')}${ch('M91 236C76 235 62 241 61 250H92ZM109 236C124 235 138 241 139 250H108Z','#fff',3.2)}${al?'':arms}<path transform="translate(3.5 3)" d="${corpo}" fill="${OR}"/>${ln(corpo,3.6)}${LOGO}${al&&!p.ouv&&!p.alto?'':''}<g transform="${tor}">${C.f}</g>${al?arms:''}${p.disco?`<ellipse cx="34" cy="194" rx="32" ry="11" fill="${I}"/><ellipse cx="34" cy="194" rx="10" ry="3.6" fill="${OR}"/>`:''}</g>`,vb)}
+return wrap(p,`<g filter="url(#tre)">${p.giro?ln('M22 206A80 20 0 0 0 176 212M44 236A60 14 0 0 0 150 240',3.6):''}<g transform="${tor}">${C.b}</g>${ln('M88 196Q82 220 86 240M112 196Q118 220 114 240',15)}${ln('M88 196Q82 220 86 240M112 196Q118 220 114 240',8.4,q.calca||'#4a4458')}${ch('M91 236C76 235 62 241 61 250H92ZM109 236C124 235 138 241 139 250H108Z','#fff',3.2)}${al?'':arms}<path transform="translate(3.5 3)" d="${corpo}" fill="${OR}"/>${ln(corpo,3.6)}${LOGO}${al&&!p.ouv&&!p.alto?'':''}<g transform="${tor}">${C.f}</g>${al?arms:''}${p.aro?[-1,1].map(e=>{const x=100+e*18,y=cy-5,f=[-50,-22,6].map(g=>{const r=g*Math.PI/180;return `M${x+e*13*Math.cos(r)} ${y+13*Math.sin(r)}L${x+e*27*Math.cos(r)} ${y+27*Math.sin(r)}`}).join('');return ln(f,9)+ln(f,3.6,PAP)+`<circle cx="${x}" cy="${y}" r="13.5" fill="none" stroke="${I}" stroke-width="9"/><circle cx="${x}" cy="${y}" r="13.5" fill="none" stroke="${PAP}" stroke-width="3.6"/>`}).join(''):''}${p.vara?ln('M150 250V182Q150 168 162 168Q173 168 173 179',10)+ln('M150 250V182Q150 168 162 168Q173 168 173 179',4.4,'#c98a4b'):''}${p.disco?`<ellipse cx="34" cy="194" rx="32" ry="11" fill="${I}"/><ellipse cx="34" cy="194" rx="10" ry="3.6" fill="${OR}"/>`:''}</g>`,vb)}
 // so a cabeca, para miniaturas
 const mini=(q,m=0)=>{const C=cabeca(q,{m});return `<svg viewBox="-70 -84 140 160" style="display:block;width:100%;height:100%;overflow:visible"><g filter="url(#tre)">${C.b}${C.f}</g></svg>`};
 const TIME=[

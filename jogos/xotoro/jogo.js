@@ -62,11 +62,13 @@ const aponta=(de,pa)=>{const a=mao(de),b=mao(pa),f=b[0]<a[0]-4?1:0,g=Math.max(-7
 const tds=(po,menos=[])=>roda.forEach(p=>menos.includes(p)||pose(p,po));
 const bate=(p,ms=260)=>p.el.querySelector('.c').animate([{translate:'0 0'},{translate:'0 -16px'},{translate:'0 0'}],{duration:ms});
 /* ---------- regras ---------- */
-const VALE={livre:['ya'],ya:['ya','rondon','shiva','dj'],shiva:['ya','shiva','boing'],boing:['ya','shiva','bada'],dj:['giro','head'],fone:['ya','shiva']};
+// Ai, Avo e Bisavo: quantos lugares anda (contando quem e pulado) e para que lado a roda segue depois (1 = como vinha, -1 = ao contrario)
+const PULA={ai:{anda:2,segue:1},avo:{anda:-2,segue:-1},bisa:{anda:-3,segue:-1}};
+const VALE={livre:['ya'],ya:['ya','rondon','ai','avo','bisa','shiva','dj'],shiva:['ya','shiva','boing'],boing:['ya','shiva','bada'],dj:['giro','head'],fone:['ya','shiva']};
 // Ramones e um poder so seu: enche um pouco a cada acerto e, cheio, vale em qualquer vez sua
 const PODER=6,cheio=()=>J.poder>=PODER,vale=E=>VALE[E.fone?'fone':E.tipo].filter(k=>tenho().includes(k)),valeEu=E=>[...vale(E),...(cheio()&&tenho().includes('ram')?['ram']:[])];
 const NOME=k=>CARTAS[k].n,junta=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' ou '+a.at(-1);
-const FASES=[{c:['ya','rondon'],t:'O começo',meta:4,s:9000},{c:['shiva','boing'],t:'Agora com Shiva',meta:5,s:8000},{c:['bada'],t:'Badaboing!',meta:4,s:7500},{c:['dj','giro','head'],t:'Entrou o DJ',meta:5,s:7000},{c:['ram'],t:'Ramones!!!',meta:4,s:6500}];
+const FASES=[{c:['ya','rondon'],t:'O começo',meta:4,s:9000},{c:['shiva','boing'],t:'Agora com Shiva',meta:5,s:8000},{c:['bada'],t:'Badaboing!',meta:4,s:7500},{c:['dj','giro','head'],t:'Entrou o DJ',meta:5,s:7000},{c:['ai','avo','bisa'],t:'Pulando gente',meta:5,s:7000},{c:['ram'],t:'Ramones!!!',meta:4,s:6500}];
 let J=null,vez=null,parado=false;
 const novoJ=()=>({vidas:3,pontos:0,certas:0,seguidas:0,fase:modo=='aprender'?0:FASES.length,naFase:0,semMim:0,seq:0,vistas:{},poder:0});
 const tenho=()=>modo=='aprender'&&J.fase<FASES.length?FASES.slice(0,J.fase+1).flatMap(f=>f.c):ORDEM;
@@ -74,7 +76,7 @@ const limite=()=>{const base=J.fase<FASES.length?FASES[J.fase].s:modo=='aprender
 const ritmo=()=>Math.max(260,(J.fase<FASES.length?800:680)-J.certas*9);
 const pausa=async ms=>{let r=ms;while(r>0){await espera(Math.min(r,40));if(!parado)r-=40}};
 function hud(){$('#vidas').innerHTML=[0,1,2].map(i=>`<svg width="27" height="25" viewBox="0 0 24 22"><path d="M12 20C2 13 1 8 3 5c3-4 8-2 9 2c1-4 6-6 9-2c2 3 1 8-9 15Z" fill="${i<J.vidas?'#f0353f':'none'}" stroke="${FUNDO[cor][2]}" stroke-width="2.500"/></svg>`).join('');$('#pontos').textContent=J.pontos.toLocaleString('pt-BR')}
-const poeMao=()=>{$('#mao').innerHTML=ORDEM.filter(k=>tenho().includes(k)).map(k=>carta(k)).join('');poder()};
+const poeMao=()=>{const m=ORDEM.filter(k=>tenho().includes(k));$('#mao').innerHTML=m.map(k=>carta(k)).join('');$('#mao').classList.toggle('muitas',m.length>10);poder()};
 const poder=()=>{const c=$('#mao [data-c=ram]');if(!c)return;c.style.setProperty('--p',J.poder/PODER);c.classList.toggle('vazia',!cheio());c.classList.toggle('cheia',cheio());c.setAttribute('aria-label',cheio()?'Ramones, cheio':`Ramones, ${J.poder} de ${PODER}`)};
 const avisa=t=>$('#aviso').textContent=t;
 let folha=null;
@@ -93,20 +95,29 @@ $('#mao').addEventListener('pointerdown',e=>{const b=e.target.closest('.carta');
 $('#mao').addEventListener('click',e=>{const b=e.target.closest('.carta');if(b&&vez&&e.detail==0)vez.carta(b.dataset.c)});
 $('#gente').addEventListener('pointerdown',e=>{const p=roda.find(q=>q.el.contains(e.target));if(p&&vez)vez.pessoa(p)});
 // quem pode receber esta carta
-const alvos=(k,E,p)=>k=='ya'?(E.tipo=='ya'?[viz(p,E.dir)]:[viz(p,1),viz(p,-1)]):k=='rondon'?[viz(p,-E.dir)]:k=='shiva'?roda.filter(q=>q!=p&&q!=viz(p,1)&&q!=viz(p,-1)&&!((E.tipo=='shiva'||E.tipo=='boing')&&q==E.de)):k=='boing'||k=='bada'||k=='head'?[E.de]:k=='ram'?[p]:[viz(p,E.dir)];
+const alvos=(k,E,p)=>PULA[k]?[viz(p,PULA[k].anda*E.dir)]:k=='ya'?(E.tipo=='ya'?[viz(p,E.dir)]:[viz(p,1),viz(p,-1)]):k=='rondon'?[viz(p,-E.dir)]:k=='shiva'?roda.filter(q=>q!=p&&q!=viz(p,1)&&q!=viz(p,-1)&&!((E.tipo=='shiva'||E.tipo=='boing')&&q==E.de)):k=='boing'||k=='bada'||k=='head'?[E.de]:k=='ram'?[p]:[viz(p,E.dir)];
 /* ---------- os professores jogam ---------- */
 function maquina(E,p){const ok=vale(E),nova=J.fase<FASES.length?FASES[J.fase].c:[],meu=roda[0],falta=J.semMim>2;
- const peso={ya:E.tipo=='ya'?5:3,rondon:E.rondon?.15:1.300,shiva:2.200,boing:3.200,bada:3.500,dj:1.200,giro:3,head:1.800};
+ const peso={ya:E.tipo=='ya'?5:3,rondon:E.rondon?.15:1.300,shiva:2.200,boing:3.200,bada:3.500,dj:1.200,ai:1.100,avo:.9,bisa:.8,giro:3,head:1.800};
  if(J.semMim>3)peso.rondon*=.15;
  for(const k of nova)if(peso[k])peso[k]*=2.400;if(E.tipo=="ya"&&J.semMim>2)peso.shiva*=4;
+ if(J.semMim>2)for(const k in PULA)if(ok.includes(k)&&alvos(k,E,p)[0]==meu)peso[k]*=3;
  let t=ok.reduce((s,k)=>s+peso[k],0)*Math.random(),k=ok[0];for(const c of ok){t-=peso[c];if(t<=0){k=c;break}}
  const al=alvos(k,E,p);let a=sorteia(al);if(al.includes(meu)&&chance(falta?.92:.32))a=meu;return{carta:k,alvo:a}}
 /* ---------- cada acao, com o desenho dela ---------- */
 const V=()=>calmo?.6:1;
+// quem e pulado se abaixa, e o desenho passa por cima da cabeca
+async function pulo(k,E,p,a){const R=PULA[k],s=Math.sign(R.anda)*E.dir,meio=[];for(let i=1;i<Math.abs(R.anda);i++){const q=viz(p,i*s);if(q!=p&&q!=a)meio.push(q)}
+ const m=mao(p,100,70),b=mao(a,100,110),T=(meio.length?meio:[a]).map(q=>mao(q,100,14)),S=[T.reduce((x,t)=>x+t[0],0)/T.length,Math.max(24,Math.min(...T.map(t=>t[1]))-16)],c=[2*S[0]-(m[0]+b[0])/2,2*S[1]-(m[1]+b[1])/2],cor=CARTAS[k].l;
+ pose(p,k=='ai'?'aro':'velho',b[0]<m[0]&&k!='ai'?1:0);toca(k);poe(grito(CARTAS[k].n+'!',LUG[lug(p)].x,Math.max(30,mao(p,100,20)[1]-12),'#fff',26),1000);await pausa(240);
+ meio.forEach((q,i)=>setTimeout(()=>q.el.querySelector('.c').animate([{scale:'1 1'},{scale:'1.12 .74'},{scale:'1.12 .74'},{scale:'1 1'}],{duration:480}),i*110));
+ poe(risco(`M${m}Q${c} ${b}`,cor,6),640);poe(T.map(t=>`<path class="pop" d="M${t[0]-16} ${t[1]+2}l-9 -8M${t[0]} ${t[1]-4}v-11M${t[0]+16} ${t[1]+2}l9 -8" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`).join(''),520);
+ await voa(k=='ai'?OLHOS:VARA,m,c,b,k=='bisa'?560:470,k=='ai'?0:s);return{tipo:'ya',de:p,quem:a,dir:E.dir*R.segue,pulo:k}}
 const ACAO={
 async ya(E,p,a){const A=aponta(p,a),m=mao(p,A.f?200-A.x:A.x,A.y),b=mao(a),c=arco(m,b,a==viz(p,1)?.16:-.16);pose(p,{h:[[56,168],[A.x,A.y]],m:1,g:[0,'aberta'],a:[0,A.g]},A.f);toca('ya');const g=poe(rabo(m,c,b,CARTAS.ya.c)+grito('Ya!',mao(p)[0],mao(p,100,20)[1]-8,'#fff',24),640);await voa(ESTRELA,m,c,b,300,2);return{tipo:'ya',de:p,quem:a,dir:a==viz(p,1)?1:-1}},
 async rondon(E,p,a){const m=mao(p,150,80),b=mao(a),s=b[0]<m[0]?-1:1;pose(p,'rondon',s<0?0:1);toca('rondon');const y=mao(p,100,10)[1],x=LUG[lug(p)].x,c=arco(m,b,E.dir>0?-.35:.35);
  poe(risco(`M${x-30} ${y+20}C${x-44} ${y-26} ${x+44} ${y-26} ${x+30} ${y+18}`,'#5d97ea',8)+`<path class="pop" d="M${x+16} ${y+12}L${x+31} ${y+34}L${x+46} ${y+10}Z" fill="#5d97ea" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`+grito('Rondon!',x,y-22,'#fff',23),900);await pausa(260);poe(risco(`M${m}Q${c} ${b}`,'#5d97ea',7),520);await pausa(330);return{tipo:'ya',de:p,quem:a,dir:-E.dir,rondon:1}},
+ai:(E,p,a)=>pulo('ai',E,p,a),avo:(E,p,a)=>pulo('avo',E,p,a),bisa:(E,p,a)=>pulo('bisa',E,p,a),
 async shiva(E,p,a){const A=aponta(p,a),h={h:[[A.x-6,A.y+5],[A.x,A.y]],m:1,front:1,g:['punho','arma'],a:[0,A.g]};pose(p,h,A.f);const m=mao(p,A.f?200-A.x-16:A.x+16,A.y),b=mao(a,100,120);toca('shiva');
  poe(risco(zig(m,b),'#ff3d4a')+estouro(b[0],b[1],25,'#ffd23e')+grito('Shiva!',mao(p)[0],mao(p,100,24)[1]-12,'#fff',27),820);pose(a,'susto');a.el.querySelector('.c').animate([{translate:'0'},{translate:'-6px'},{translate:'6px'},{translate:'0'}],{duration:160,iterations:2});await pausa(480);return{tipo:'shiva',de:p,quem:a}},
 async boing(E,p,a){pose(p,'boing');const m=mao(p,100,150),b=mao(a,100,120),z=78*LUG[lug(p)].z;toca('boing');poe(icone('boing',m[0],m[1],z,'pop')+grito('Boing!',m[0],mao(p,100,24)[1]-10,'#fff',26),860);p.el.querySelector('.c').animate([{scale:'1 1'},{scale:'1.16 .88'},{scale:'.94 1.08'},{scale:'1 1'}],{duration:330});await pausa(170);poe(risco(zig(m,b,7,9),'#ffb04a',8)+estouro(b[0],b[1],22,'#fffdf6'),640);pose(a,'susto');await pausa(420);return{tipo:'boing',de:p,quem:a}},
@@ -121,7 +132,7 @@ async ram(E,p){J.poder=0;poder();toca('ram');document.body.classList.add('punk')
  for(let i=0;i<4;i++){arruma(140,roda.map(()=>({x:150+Math.random()*120,y:cy-6+Math.random()*60,z:.92})));await pausa(150)}const eu=roda[0];roda=[eu,...mistura(roda.slice(1))];$('#gente').classList.remove('treme');arruma(420);await pausa(430);document.body.classList.remove('punk');tds('idle');return{tipo:'livre',de:null,quem:chance(.35)?eu:sorteia(roda),dir:1}}};
 // voce volta para a frente: a roda inteira anda
 async function frente(){const v=J.voce,i=lug(v);if(i){roda=roda.map((_,k)=>roda[(k+i)%roda.length]);arruma(560);await pausa(580)}}
-const CHEGOU={livre:()=>'Recomeça com você: manda um Ya!',ya:E=>E.fone?`${E.de.q.n} pôs o headphone: agora para o outro lado!`:E.rondon?`${E.de.q.n} fez Rondon: voltou para você!`:`Ya ${E.de.q.n=='Você'?'':'de '+E.de.q.n} para você!`,shiva:E=>`Shiva de ${E.de.q.n} em você!`,boing:E=>`${E.de.q.n} rebateu com Boing!`,dj:()=>'O DJ chegou em você!'};
+const CHEGOU={livre:()=>'Recomeça com você: manda um Ya!',ya:E=>E.pulo?`${E.de.q.n} fez ${NOME(E.pulo)}: caiu em você!`:E.fone?`${E.de.q.n} pôs o headphone: agora para o outro lado!`:E.rondon?`${E.de.q.n} fez Rondon: voltou para você!`:`Ya ${E.de.q.n=='Você'?'':'de '+E.de.q.n} para você!`,shiva:E=>`Shiva de ${E.de.q.n} em você!`,boing:E=>`${E.de.q.n} rebateu com Boing!`,dj:()=>'O DJ chegou em você!'};
 const DEPOIS={livre:'recomeça a roda',ya:'chega um Ya',fone:'o headphone devolve a vez',shiva:'chega um Shiva',boing:'volta um Boing',dj:'chega o DJ'};
 /* ---------- a partida ---------- */
 async function apresenta(f){toca('nivel');await fala(`<h2>${f.t}</h2>${f.c.map(k=>`<div class="regra">${carta(k,'tabindex="-1"')}<div>${CARTAS[k].r}</div></div>`).join('')}${f.c[0]=='ram'?'<p>Desta vez já vem cheio, para você experimentar.</p>':''}${f.t=='O começo'?'<p>Quando chegar em você, toque na carta antes do tempo acabar.</p>':''}`,[['Vamos','ok','o']])}

@@ -65,3 +65,4 @@ body.punk{background:#17121b;color:#fff}.punk #raios path{fill:#c9202c}.punk #ch
 .carta.vazia .arte{opacity:.55}.carta.cheia{animation:cheia .55s ease-in-out infinite alternate}.carta.cheia.dica{animation-name:dica}
 @keyframes cheia{from{box-shadow:inset 0 0 0 3px #fffdf6,0 4px 0 #1b1817}to{box-shadow:inset 0 0 0 3px #fffdf6,0 4px 0 #1b1817,0 0 0 4px #ffd23e,0 0 0 7.500px #1b1817}}
 @media(prefers-reduced-motion:reduce){.carta.cheia{animation:none;box-shadow:inset 0 0 0 3px #fffdf6,0 0 0 4px #ffd23e,0 0 0 7.500px #1b1817}}
+#mao.muitas{gap:8px 4px}.muitas .carta{width:65px}.muitas .carta .arte{left:5px}.muitas .carta b{font-size:14px}.muitas .carta[data-c=bada] b,.muitas .carta[data-c=head] b{font-size:11.500px}.muitas .carta[data-c=ram] b{font-size:13px}
